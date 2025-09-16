@@ -1,0 +1,65 @@
+<h2>Registration Form</h2>
+<div class="container-fluid">
+    <form [formGroup]="regform" (ngSubmit)="onsubmit()" class="pt-4 m-5">
+        <div class="mb-3 mx-5">
+            <label class="form-label d-flex text-start ">Count:</label>
+            <input type="number" placeholder="Enter your first name" class="form-control" formControlName="fname">
+
+            <div class="error" *ngIf="showerror('fname')">
+                <span class="req" *ngIf="regform.controls.fname.errors?.['required']"><strong>Count is
+                        required</strong></span>
+                <span *ngIf="regform.controls.fname.errors?.['minlength']"><strong>Count should contain atleast 1
+                        characters</strong></span>
+            </div>
+
+        </div>
+        <div class="mb-3 mx-5">
+            <label class="form-label d-flex text-start ">Name:</label>
+            <input type="text" placeholder="Enter your last name" class="form-control" formControlName="lname">
+            <div class="error" *ngIf="showerror('lname')">
+                <span *ngIf="regform.controls.lname.errors?.['required']"><strong>Name is required</strong></span>
+                <span *ngIf="regform.controls.lname.errors?.['minlength']"><strong>Name should contain atleast 2
+                        characters</strong></span>
+            </div>
+
+        </div>
+        <div class="mb-3 mx-5">
+            <label class="form-label d-flex text-start ">Age:</label>
+            <input type="number" placeholder="Enter your Email" class="form-control" formControlName="email">
+            <div class="error" *ngIf="showerror('email')">
+                <span *ngIf="regform.controls.email.errors?.['required']"><strong>Age is required</strong></span>
+                <span *ngIf="regform.controls.email.errors?.['minlength']"><strong>Enter valid Age</strong></span>
+
+            </div>
+
+        </div>
+        <div class="mt-5 mb-5 d-flex gap-3 justify-content-center ">
+            <button class="btn btn-primary" type="submit" value="submit"
+                [disabled]="regform.invalid||regform.pending">Submit</button>
+            <button class="btn btn-secondary" type="button" value="reset" (click)="reset()">Reset</button>
+        </div>
+    </form>
+<a href="" (click)="onclearpost($event)">cleardata</a>
+<button (click)="getdata()">Get Data</button>
+    <div pt-5>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#No</th>
+                    <th>Count</th>
+                    <th>NAME</th>
+                    <th>Age</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let post of posts;track post; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ post.count }}</td>
+                    <td>{{ post.name }}</td>
+                    <td>{{ post.age }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>

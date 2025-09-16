@@ -1,0 +1,10 @@
+/* Make offcanvas smaller */
+.custom-offcanvas {
+  width: 200px !important;   /* default ~400px */
+}
+
+/* Push content when menu opens */
+.offcanvas-start.show ~ .content {
+  margin-left: 200px;        /* match offcanvas width */
+  transition: margin-left 0.3s ease;
+}

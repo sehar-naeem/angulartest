@@ -1,0 +1,58 @@
+ <h2>Registration Form</h2>
+    <form [formGroup]="regForm" (ngSubmit)="onSubmit()">
+
+      <div>
+        <label>
+          First name:
+          <input
+            type="text"
+            placeholder="first name"
+            formControlName="fname"
+          />
+        </label>
+        <div class="error" *ngIf="showError('fname')">
+          <span *ngIf="regForm.controls.fname.errors?.['required']">First name is required.</span>
+          <span *ngIf="regForm.controls.fname.errors?.['minlength']">Must be at least 2 characters.</span>
+        </div>
+      </div>
+
+      <div>
+        <label>
+          Last name:
+          <input
+            type="text"
+            placeholder="last name"
+            formControlName="lname"
+          />
+        </label>
+        <div class="error" *ngIf="showError('lname')">
+          <span *ngIf="regForm.controls.lname.errors?.['required']">Last name is required.</span>
+          <span *ngIf="regForm.controls.lname.errors?.['minlength']">Must be at least 2 characters.</span>
+        </div>
+      </div>
+
+      <div>
+        <label>
+          Email ID:
+          <!-- IMPORTANT: formControlName (not fromControlName) -->
+          <input
+            type="email"
+            placeholder="email id"
+            formControlName="email"
+          />
+        </label>
+        <div class="error" *ngIf="showError('email')">
+          <span *ngIf="regForm.controls.email.errors?.['required']">Email is required.</span>
+          <span *ngIf="regForm.controls.email.errors?.['email']">Enter a valid email.</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <button type="submit" [disabled]="regForm.invalid || regForm.pending">
+          Register
+        </button>
+        <button type="button" (click)="reset()">Reset</button>
+      </div>
+
+     
+    </form>

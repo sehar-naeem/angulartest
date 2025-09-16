@@ -1,0 +1,59 @@
+<div>
+<nav class="navbar navbar-light bg-light fixed-top text-bg-light">
+    <div class="container-fluid ">
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar"
+            aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <i class="bi bi-gear"></i>
+        <div class="offcanvas offcanvas-start text-bg-light" tabindex="-1" id="offcanvasDarkNavbar"
+            aria-labelledby="offcanvasDarkNavbarLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">DIGIT</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="navbar-nav justify-content-start flex-grow-1 pe-3">
+                    <li class="nav-item">
+                        <a class="nav-link " aria-current="page" routerLinkActive="active" routerLink='dashboard'><i class="bi bi-stopwatch-fill p-3"></i>DashBoard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" routerLinkActive="active" routerLink='calculator'><i class="bi bi-file-post p-3"></i>Calculator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" routerLinkActive="active" routerLink='lending' > <i class="bi bi-person-check p-3"></i>Lending</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" routerLinkActive="active" routerLink='reporting'><i class="bi bi-bar-chart-fill v p-3"></i>Reporting</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" routerLinkActive="active" routerLink='products'> <i class="bi bi-box-seam p-3"></i>Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link "  aria-current="page" routerLinkActive="active" routerLink='setting'><i class="bi bi-gear p-3"></i>setting</a>
+                    </li> 
+                    <li class="nav-item">
+                        <a class="nav-link " aria-current="page" routerLinkActive='active' routerLink='setting'> <i class="bi bi-person-add p-3"></i>Roles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " aria-current="page" routerLinkActive='active' routerLink='tempdata'><i class="bi bi-file-earmark-post p-3"></i>Temp Data</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " aria-current="page" routerLinkActive='active' routerLink='command'><i class="bi bi-command p-3"></i>Command</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" routerLinkActive='active' routerLink='dashboard'><i class="bi bi-link-45deg p-3"></i>DIGIT Note-14 Dashboard</a>
+                    </li>
+                    </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+<div>
+    <router-outlet></router-outlet>
+</div>
+
+</div>

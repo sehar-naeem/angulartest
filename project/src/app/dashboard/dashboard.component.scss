@@ -1,0 +1,39 @@
+nav
+{
+     background-color: rgb(170, 170, 237);
+}
+.offcanvas,
+.offcanvas.offcanvas-start,
+.offcanvas.offcanvas-end,
+.offcanvas.offcanvas-top,
+.offcanvas.offcanvas-bottom {
+  background-color: rgb(57, 47, 113) !important; /* whole slider background */
+  
+}
+ .active
+{
+background-color: rgb(28, 28, 74);
+color: white;
+}
+h2{
+    background-color: chocolate;
+   
+}
+.offcanvas,
+.offcanvas * {
+  color: white !important;
+}
+
+/* Make nav links white */
+.offcanvas .nav-link {
+  color: white !important;
+}
+.offcanvas {
+  width: 290px !important;   /* default ~400px */
+}
+
+/* Push content when menu opens */
+.offcanvas-start.show ~ .content {
+  margin-left: 200px;        /* match offcanvas width */
+  transition: margin-left 0.3s ease;
+}

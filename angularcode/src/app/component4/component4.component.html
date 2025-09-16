@@ -1,0 +1,23 @@
+<h2 class="text-center">Registration Form</h2>
+<div>
+    <form #regdata="ngForm" (ngSubmit)="register(regdata)">
+        <div>
+            first name: <input type="text" placeholder="first name" name="fname" required ngModel #fname="ngModel">
+            @if (fname.touched && !fname.valid)
+            {<span>must required!!!</span>}
+        </div>
+        <div>
+            last name: <input type="text" placeholder="last name" name="lname" required ngModel #lname="ngModel">
+            @if (fname.touched && !lname.valid)
+            {<span>must required!!!</span>}
+        </div>
+        <div>
+            Email ID: <input type="email" placeholder="your email" name="email" required ngModel #email="ngModel">
+            @if (fname.touched && !email.valid)
+           { <span>must required!!!</span>}
+        </div>
+        <div>
+            <input type="submit" value="register" [disabled]="regdata.invalid">
+        </div>
+    </form>
+</div>

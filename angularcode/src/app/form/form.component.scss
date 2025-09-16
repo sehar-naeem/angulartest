@@ -1,0 +1,26 @@
+h2{
+background-color: rgb(109, 112, 132);
+}
+body
+{
+    align-items: center;
+    justify-content: center;
+}
+
+form
+{
+    margin-top: 20PX;
+    border: 3px solid black;
+    border-color: black;
+    border-radius: 5px;
+   width:auto;
+}
+
+input.ng-invalid.ng-touched {
+  border: 2px solid red;
+  background-color: rgb(230, 122, 122, 0.2); /* light red background */
+}
+label{
+    font-weight: 100;
+    font-family: cursive;
+}

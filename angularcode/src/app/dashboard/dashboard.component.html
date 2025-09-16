@@ -1,0 +1,63 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Farm Dashboard</h2>
+
+  <form [formGroup]="regform" (ngSubmit)="getdata()" class="row g-3 mb-4">
+    <div class="col-md-6">
+      <label class="form-label">Farm Id</label>
+      <input
+        type="text"
+        placeholder="Enter farm id"
+        class="form-control"
+        formControlName="fid"
+      />
+    </div>
+    <div class="col-md-6 d-flex align-items-end gap-2">
+      <button class="btn btn-primary" type="submit">Search</button>
+      <button class="btn btn-secondary" type="button" (click)="reset()">Reset</button>
+    </div>
+  </form>
+<div *ngIf="errorMsg" class="alert alert-warning text-center">
+  {{ errorMsg }}
+</div>
+
+  <table class="table table-striped table-bordered text-center align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Farm ID</th>
+        <th>Farm Name</th>
+        <th>City</th>
+        <th>Province</th>
+        <th>Variety</th>
+        <th>Crop</th>
+        <th>Farmer</th>
+        <th>Area</th>
+        <th>Created At</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+     <tr *ngFor="let post of posts | paginate: { itemsPerPage: pageSize, currentPage: currentPage }; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ post.fid }}</td>
+        <td>{{ post.farm_name }}</td>
+        <td>{{ post.city }}</td>
+        <td>{{ post.province }}</td>
+        <td>{{ post.variety_name }}</td>
+        <td>{{ post.crop_name }}</td>
+        <td>{{ post.farmer_name }}</td>
+        <td>{{ post.area }}</td>
+        <td>{{ post.created_at | date:'medium' }}</td>
+        <th ><button class="btn btn-primary map "><i class="fa-solid fa-location-dot"></i> Map</button></th>
+      </tr>
+      
+
+      <!-- If no records found -->
+      <tr *ngIf="posts.length === 0 && !errorMsg">
+  <td colspan="10" class="text-muted">No farms available</td>
+</tr>
+
+    </tbody>
+  </table>
+ <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+</div>
