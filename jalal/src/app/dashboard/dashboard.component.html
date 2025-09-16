@@ -1,0 +1,105 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Farm Dashboard</h2>
+
+  <form [formGroup]="regform" (ngSubmit)="getdata()" class="row g-3 mb-4">
+    <div class="col-md-6">
+      <label class="form-label">Farm Id</label>
+      <input
+        type="text"
+        placeholder="Search here"
+        class="form-control"
+        formControlName="search"
+      />
+    </div>
+    <div class="col-md-6 d-flex align-items-end gap-2">
+      <button class="btn btn-primary" type="submit">Search</button>
+      <button class="btn btn-secondary" type="button" (click)="reset()">Reset</button>
+    </div>
+  </form>
+<div *ngIf="errorMsg" class="alert alert-danger text-center">
+  {{ errorMsg }}
+</div>
+
+  <table class="table table-striped table-bordered text-center align-middle">
+  <thead class="table-dark">
+    <tr>
+      <th>#</th>
+      <th>Farm ID</th>
+      <th>Farm Name</th>
+      <th>City</th>
+      <th>Province</th>
+      <th>Variety</th>
+      <th>Crop</th>
+      <th>Farmer</th>
+      <th>Area</th>
+      <th>Created At</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let post of paginatedPosts; let i = index">
+      <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+    
+     <td [innerHTML]="post.fid | highlight:(regform.value?.search || '')"></td>
+<td [innerHTML]="post.farm_name | highlight:(regform.value?.search || '')"></td>
+<td [innerHTML]="post.city | highlight:(regform.value?.search || '')"></td>
+<td [innerHTML]="post.province | highlight:(regform.value?.search || '')"></td>
+<td [innerHTML]="post.variety_name | highlight:(regform.value?.search || '')"></td>
+<td [innerHTML]="post.crop_name | highlight:(regform.value?.search || '')"></td>
+<td [innerHTML]="post.farmer_name | highlight:(regform.value?.search || '')"></td>
+<td [innerHTML]="post.area | highlight:(regform.value?.search || '')"></td>
+<td [innerHTML]="post.created_at | date:'medium' | highlight:(regform.value?.search || '')"></td>
+
+
+      
+      <td>
+        <button class="btn btn-primary map">
+          <i class="fa-solid fa-location-dot"></i> Map
+        </button>
+      </td>
+    </tr>
+
+    <tr *ngIf="paginatedPosts.length === 0 && !errorMsg">
+      <td colspan="11" class="text-muted">No farms available</td>
+    </tr>
+  
+<!-- If no records found -->
+      
+
+    </tbody>
+  </table>
+
+<!-- ✅ Pagination UI -->
+<nav *ngIf="totalPages > 1">
+  <ul class="pagination justify-content-center pagination-sm custom-pagination pt-3 pb-4">
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <a class="page-link" (click)="changePage(1)">
+        <i class="fas fa-angle-double-left"></i>
+      </a>
+    </li>
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <a class="page-link" (click)="changePage(currentPage - 1)">
+        <i class="fas fa-angle-left"></i>
+      </a>
+    </li>
+
+    <li *ngFor="let page of pages" class="page-item" [class.active]="currentPage === page">
+      <a class="page-link" (click)="changePage(page)">{{ page }}</a>
+    </li>
+
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <a class="page-link" (click)="changePage(currentPage + 1)">
+        <i class="fas fa-angle-right"></i>
+      </a>
+    </li>
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <a class="page-link" (click)="changePage(totalPages)">
+        <i class="fas fa-angle-double-right"></i>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+      
+
+</div>

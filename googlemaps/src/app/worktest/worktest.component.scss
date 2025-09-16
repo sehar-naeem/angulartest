@@ -1,0 +1,44 @@
+
+body
+{
+    align-items: center;
+    justify-content: center;
+}
+h2{
+  color: white;
+}
+
+form
+{
+    margin-top: 20PX;
+    border: 3px solid black;
+    border-color: black;
+    border-radius: 5px;
+   width:auto;
+}
+
+input.ng-invalid.ng-touched {
+  border: 2px solid red;
+  background-color: rgb(230, 122, 122, 0.2); /* light red background */
+}
+label{
+    font-weight: 100;
+    font-family: cursive;
+}
+.popup-message {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #f44336;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  z-index: 9999;
+  animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
